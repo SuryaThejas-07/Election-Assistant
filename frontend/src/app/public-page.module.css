@@ -1,0 +1,393 @@
+.pageShell {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2xl);
+  width: min(1180px, calc(100% - 2rem));
+  margin: 0 auto;
+  padding: var(--space-xl) 0 var(--space-3xl);
+}
+
+.heroCard {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(280px, 0.85fr);
+  gap: var(--space-xl);
+  align-items: center;
+}
+
+/* Public page hero: keep centered and constrained to pageShell width.
+   Avoid forcing a full-bleed strip which can create awkward empty margins
+   on some viewports. The visual gradient is preserved inside the hero card. */
+.pageShell > .heroCard {
+  width: 100%;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: var(--space-xl) var(--space-lg);
+  background: linear-gradient(180deg, rgba(var(--card-bg-rgb), 0.06), rgba(var(--card-bg-rgb), 0.02));
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--card-shadow);
+}
+
+.pageShell > .heroCard .heroCopy {
+  max-width: 720px;
+  color: var(--color-text);
+}
+
+.heroCopy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-md);
+}
+
+
+.heroIllustration {
+  width: 100%;
+  max-width: 420px;
+  border-radius: 12px;
+  display: block;
+  object-fit: cover;
+}
+.heroIntro {
+  max-width: 44rem;
+  color: var(--color-text-secondary);
+  font-size: 1.03rem;
+}
+
+.heroActions {
+
+.cardGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: var(--space-lg);
+  margin-top: var(--space-md);
+}
+
+.resourceCard {
+  padding: var(--space-md);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.sectionHeading h2 {
+  font-size: clamp(1.6rem, 2.4vw, 2.25rem);
+  margin: 0 0 var(--space-sm) 0;
+  color: var(--color-heading);
+}
+
+.resourceCard {
+  border: 1px solid rgba(255,255,255,0.03);
+  background: linear-gradient(180deg, rgba(255,255,255,0.01), rgba(0,0,0,0.02));
+  box-shadow: 0 6px 18px rgba(2,6,23,0.6);
+  transition: transform 180ms ease, box-shadow 180ms ease;
+}
+
+.resourceCard:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 28px rgba(2,6,23,0.7);
+}
+
+.cardBody {
+  color: var(--color-text-secondary);
+  margin: 0;
+}
+  gap: var(--space-md);
+}
+
+.panelCard {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  padding: var(--space-lg);
+  border-radius: var(--radius-md);
+  background: linear-gradient(180deg, rgba(var(--card-bg-rgb), 0.06), rgba(var(--card-bg-rgb), 0.02));
+  border: 1px solid var(--card-border);
+  box-shadow: var(--card-shadow);
+}
+
+.panelTitle,
+.sectionKicker {
+  display: inline-flex;
+  width: fit-content;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.32rem 0.75rem;
+  border-radius: var(--radius-full);
+  background: rgba(232, 101, 10, 0.12);
+  border: 1px solid rgba(232, 101, 10, 0.25);
+  color: var(--color-primary-light);
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.panelList,
+.bulletList {
+  display: grid;
+  gap: var(--space-sm);
+  padding-left: 1.1rem;
+  color: var(--color-text-secondary);
+}
+
+.statGrid {
+  display: grid;
+  gap: var(--space-sm);
+}
+
+.statCard {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: var(--space-md);
+  align-items: center;
+  padding: var(--space-md) var(--space-lg);
+  border-radius: var(--radius-md);
+  background: linear-gradient(180deg, rgba(var(--card-bg-rgb), 0.03), rgba(var(--card-bg-rgb), 0.01));
+  border: 1px solid var(--card-border);
+}
+
+.statValue {
+  font-family: var(--font-heading);
+  font-size: 2rem;
+  font-weight: 800;
+  color: var(--color-primary-light);
+  line-height: 1;
+}
+
+.statLabel {
+  color: var(--color-text-secondary);
+  font-size: 0.92rem;
+}
+
+.sectionBlock {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xl);
+}
+
+.sectionHeading {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  max-width: 54rem;
+}
+
+.sectionHeading h2 {
+  font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+  line-height: 1.08;
+}
+
+.sectionHeading p,
+.cardBody,
+.helperText {
+  color: var(--color-text-secondary);
+  font-size: 0.98rem;
+}
+
+.featureGrid,
+.resourceGrid,
+.faqGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 0; /* remove gaps so cards butt up against each other */
+}
+
+.featureCard,
+.resourceCard,
+.faqCard {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  padding: calc(var(--space-lg) * 0.8);
+  border-radius: 0; /* flush edges so cards align without gaps */
+  background: linear-gradient(180deg, rgba(var(--card-bg-rgb), 0.04), rgba(var(--card-bg-rgb), 0.01));
+  border: none; /* use single separators instead of full borders */
+  text-align: left;
+  line-height: 1.6;
+}
+
+/* restore rounded corners on the outer edges for visual polish */
+.featuresGrid > .featureCard:first-child {
+  border-top-left-radius: var(--radius-md);
+  border-bottom-left-radius: var(--radius-md);
+}
+.featuresGrid > .featureCard:last-child {
+  border-top-right-radius: var(--radius-md);
+  border-bottom-right-radius: var(--radius-md);
+}
+
+/* Single vertical separators between adjacent cards */
+.featuresGrid > .featureCard + .featureCard {
+  border-left: 1px solid var(--card-border);
+}
+
+/* Force 4 columns on wide viewports so 4th card doesn't wrap */
+@media (min-width: 1200px) {
+  .featureGrid,
+  .resourceGrid,
+  .faqGrid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.resourceCard {
+  min-height: 100%;
+}
+
+.featureIndex {
+  width: fit-content;
+  padding: 0.45rem 0.7rem;
+  border-radius: var(--radius-full);
+  background: rgba(19, 136, 8, 0.12);
+  border: 1px solid rgba(19, 136, 8, 0.22);
+  color: var(--color-secondary-light);
+  font-weight: 800;
+  letter-spacing: 0.08em;
+}
+
+/* Backwards-compatible aliases and small UI helpers used across public pages */
+.featuresSection {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xl);
+}
+
+.featuresInner {
+  max-width: 54rem;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.featuresGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: var(--space-lg);
+}
+
+.featuresSub {
+  color: var(--color-text-secondary);
+  font-size: 0.98rem;
+}
+
+.featureIcon {
+  width: 48px;
+  height: 48px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.25rem;
+  border-radius: 10px;
+  background: rgba(var(--card-bg-rgb), 0.02);
+  border: 1px solid var(--card-border);
+}
+
+/* Footer inner container used by public pages */
+.footerInner {
+  display: flex;
+  gap: var(--space-md);
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-lg) var(--space-md);
+  width: 100%;
+  max-width: 1180px;
+  margin: 0 auto;
+  color: var(--color-text-secondary);
+}
+
+/* ── Testimonials / Quote styling ───────────────────────────────── */
+.featureCard blockquote {
+  margin: 0;
+  font-style: italic;
+  color: var(--color-text);
+  font-size: 1.03rem;
+  line-height: 1.6;
+}
+.featureCard blockquote footer {
+  margin-top: var(--space-sm);
+  color: var(--color-text-secondary);
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+
+/* ── Image gallery ───────────────────────────────────────────── */
+.imageGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: var(--space-lg);
+  align-items: center;
+}
+.imageCard {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-md);
+  background: linear-gradient(180deg, rgba(var(--card-bg-rgb), 0.03), rgba(var(--card-bg-rgb), 0.01));
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius-md);
+}
+.imageCard img { max-width: 100%; height: auto; display: block; }
+
+.linkRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  margin-top: auto;
+}
+
+.resourceLink {
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  gap: 0.45rem;
+  color: var(--color-primary-light);
+  font-weight: 600;
+  word-break: break-word;
+}
+
+.resourceLink:hover {
+  color: var(--color-primary);
+}
+
+.ctaBand {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: var(--space-lg);
+  align-items: center;
+}
+
+.ctaActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  justify-content: flex-end;
+}
+
+@media (max-width: 960px) {
+  .heroCard,
+  .ctaBand {
+    grid-template-columns: 1fr;
+  }
+
+  .ctaActions {
+    justify-content: flex-start;
+  }
+}
+
+@media (max-width: 640px) {
+  .pageShell {
+    width: min(100% - 1rem, 1180px);
+    gap: var(--space-xl);
+    padding: var(--space-md) 0 var(--space-2xl);
+  }
+
+  .panelCard {
+    padding: var(--space-lg);
+  }
+
+  .statCard {
+    grid-template-columns: 1fr;
+    align-items: start;
+  }
+}

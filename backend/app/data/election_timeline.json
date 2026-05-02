@@ -1,0 +1,96 @@
+{
+  "default": [
+    {
+      "date": "2026-01-01",
+      "event": "Electoral Roll Revision",
+      "description": "Annual revision of the voter list begins",
+      "status": "completed"
+    },
+    {
+      "date": "2026-02-15",
+      "event": "Draft Roll Publication",
+      "description": "Draft electoral roll published for public review",
+      "status": "completed"
+    },
+    {
+      "date": "2026-03-01",
+      "event": "Claims & Objections Period",
+      "description": "Citizens can file claims for inclusion or object to entries",
+      "status": "completed"
+    },
+    {
+      "date": "2026-04-01",
+      "event": "Final Roll Publication",
+      "description": "Final electoral roll published after addressing claims",
+      "status": "completed"
+    },
+    {
+      "date": "2026-06-01",
+      "event": "Election Announcement",
+      "description": "Election Commission announces election schedule",
+      "status": "upcoming"
+    },
+    {
+      "date": "2026-06-15",
+      "event": "Nomination Filing",
+      "description": "Candidates file their nomination papers",
+      "status": "upcoming"
+    },
+    {
+      "date": "2026-06-20",
+      "event": "Scrutiny of Nominations",
+      "description": "Review and verification of nomination papers",
+      "status": "upcoming"
+    },
+    {
+      "date": "2026-07-01",
+      "event": "Campaign Period",
+      "description": "Official campaigning period begins",
+      "status": "upcoming"
+    },
+    {
+      "date": "2026-07-15",
+      "event": "Polling Day",
+      "description": "Citizens cast their votes at designated polling stations",
+      "status": "upcoming"
+    },
+    {
+      "date": "2026-07-18",
+      "event": "Vote Counting",
+      "description": "Counting of votes and declaration of results",
+      "status": "upcoming"
+    }
+  ],
+  "Maharashtra": [
+    {
+      "date": "2026-01-01",
+      "event": "Electoral Roll Revision",
+      "description": "Maharashtra electoral roll revision",
+      "status": "completed"
+    },
+    {
+      "date": "2026-04-01",
+      "event": "Final Roll Publication",
+      "description": "Final voter list for Maharashtra",
+      "status": "completed"
+    },
+    {
+      "date": "2026-09-01",
+      "event": "Election Announcement",
+      "description": "Maharashtra State Assembly elections announced",
+      "status": "upcoming"
+    },
+    {
+      "date": "2026-10-15",
+      "event": "Polling Day",
+      "description": "Maharashtra state elections",
+      "status": "upcoming"
+    },
+    {
+      "date": "2026-10-18",
+      "event": "Results",
+      "description": "Counting and results declaration",
+      "status": "upcoming"
+    }
+  ]
+}

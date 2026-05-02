@@ -8,10 +8,10 @@ import { t } from '@/lib/i18n';
 import styles from '../public-page.module.css';
 
 const STEPS = [
-  { icon: '✅', titleKey: 'step1Title', descKey: 'step1Desc' },
-  { icon: '📝', titleKey: 'step2Title', descKey: 'step2Desc' },
-  { icon: '📋', titleKey: 'step3Title', descKey: 'step3Desc' },
-  { icon: '🗳️', titleKey: 'step4Title', descKey: 'step4Desc' },
+  { icon: '📍', titleKey: 'step1Title', descKey: 'step1Desc' },
+  { icon: '📋', titleKey: 'step2Title', descKey: 'step2Desc' },
+  { icon: '🆔', titleKey: 'step3Title', descKey: 'step3Desc' },
+  { icon: '✅', titleKey: 'step4Title', descKey: 'step4Desc' },
 ];
 
 export default function HowVotingWorksPage() {

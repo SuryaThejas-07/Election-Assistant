@@ -13,6 +13,8 @@ import sys
 
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
+from starlette.middleware.base import BaseHTTPMiddleware
+from starlette.responses import Response
 
 from .config import get_settings
 from .controllers.election_controller import router as election_router
@@ -85,6 +87,30 @@ def setup_logging() -> None:
 
 
 # ═════════════════════════════════════════════════════════════════════════════
+# Security Headers Middleware
+# ═════════════════════════════════════════════════════════════════════════════
+
+
+class SecurityHeadersMiddleware(BaseHTTPMiddleware):
+    """Add security headers to all responses."""
+
+    async def dispatch(self, request, call_next) -> Response:
+        response = await call_next(request)
+        response.headers["X-Content-Type-Options"] = "nosniff"
+        response.headers["X-Frame-Options"] = "DENY"
+        response.headers["X-XSS-Protection"] = "1; mode=block"
+        response.headers["Strict-Transport-Security"] = "max-age=31536000; includeSubDomains"
+        response.headers["Content-Security-Policy"] = (
+            "default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; "
+            "style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; "
+            "font-src 'self' data: https:; connect-src 'self' https://"
+        )
+        response.headers["Referrer-Policy"] = "strict-origin-when-cross-origin"
+        response.headers["Permissions-Policy"] = "geolocation=(), microphone=(), camera=()"
+        return response
+
+
+# ═════════════════════════════════════════════════════════════════════════════
 # App Factory
 # ═════════════════════════════════════════════════════════════════════════════
 
@@ -100,14 +126,22 @@ def create_app() -> FastAPI:
 
     app = FastAPI(
         title="Election Education Assistant API",
-        description="AI-powered election process education for Indian citizens",
+        description="AI-powered election process education for Indian citizens with comprehensive guidance on voter registration, eligibility checks, and election-day information.",
         version=settings.app_version,
         docs_url="/api/docs" if settings.app_env != "production" else None,
         redoc_url="/api/redoc" if settings.app_env != "production" else None,
+        openapi_tags=[
+            {"name": "election", "description": "Election assistance endpoints"},
+            {"name": "health", "description": "Service health checks"},
+        ],
     )
 
     # ── CORS ──────────────────────────────────────────────────────────
-    origins = ["http://localhost:3000", "http://localhost:8080"]
+    origins = [
+        "http://localhost:3000",
+        "http://localhost:8080",
+        "https://election-frontend-87465260206.asia-south1.run.app",
+    ]
     if settings.allowed_origins:
         origins.extend(settings.allowed_origins.split(","))
 
@@ -120,6 +154,7 @@ def create_app() -> FastAPI:
     )
 
     # ── Middleware Stack (outermost first) ─────────────────────────────
+    app.add_middleware(SecurityHeadersMiddleware)  # Must be first (outermost)
     app.add_middleware(LoggingMiddleware)
     app.add_middleware(SecurityMiddleware)
     app.add_middleware(RateLimitMiddleware)

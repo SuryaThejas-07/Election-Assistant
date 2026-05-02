@@ -1,6 +1,6 @@
 /**
  * API client with error handling and debounce support.
- * All API calls go through /api/* which Nginx proxies to FastAPI.
+ * Uses backend Cloud Run service URL or falls back to local /api proxy.
  */
 
 import type {
@@ -12,7 +12,9 @@ import type {
   Language,
 } from '@/types';
 
-const API_BASE = process.env.NEXT_PUBLIC_API_URL || '/api';
+const API_BASE =
+  process.env.NEXT_PUBLIC_API_URL ||
+  'https://election-backend-87465260206.asia-south1.run.app';
 
 class ApiError extends Error {
   constructor(
@@ -41,7 +43,7 @@ async function request<T>(path: string, options?: RequestInit): Promise<T> {
 
 export const api = {
   createSession(language: Language = 'en'): Promise<SessionResponse> {
-    return request('/session', {
+    return request('/api/session', {
       method: 'POST',
       body: JSON.stringify({ language }),
     });
@@ -54,7 +56,7 @@ export const api = {
     city?: string;
     voter_status: VoterStatus;
   }): Promise<AssessResponse> {
-    return request('/assess', {
+    return request('/api/assess', {
       method: 'POST',
       body: JSON.stringify(params),
     });
@@ -66,18 +68,18 @@ export const api = {
     language?: Language;
     eli10_mode?: boolean;
   }): Promise<ChatResponse> {
-    return request('/chat', {
+    return request('/api/chat', {
       method: 'POST',
       body: JSON.stringify(params),
     });
   },
 
   getTimeline(state: string = 'default'): Promise<TimelineResponse> {
-    return request(`/timeline?state=${encodeURIComponent(state)}`);
+    return request(`/api/timeline?state=${encodeURIComponent(state)}`);
   },
 
   // Health check for backend services (firestore, gemini)
   health(): Promise<{ status: string; services: Record<string, string> }> {
-    return request('/health');
+    return request('/api/health');
   },
 };

@@ -14,9 +14,9 @@ const FAQ_ITEMS = [
 ];
 
 const FAQ_CARDS = [
-  { icon: '💬', titleKey: 'askQuestion', descKey: 'faqFastAnswersBody' },
+  { icon: '❓', titleKey: 'askQuestion', descKey: 'faqFastAnswersBody' },
   { icon: '✅', titleKey: 'checkEligibility', descKey: 'homeCtaBody' },
-  { icon: '📄', title: 'What documents?', descKey: 'suggestionDocuments' },
+  { icon: '🆔', title: 'Documents Required', descKey: 'suggestionDocuments' },
   { icon: '🗳️', titleKey: 'votingDayInfo', descKey: 'homeMetric3' },
 ];
 

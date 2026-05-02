@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+.venv/
+env/
+venv/
+*.sqlite3
+instance/
+coverage/
+dist/
+build/
+.git

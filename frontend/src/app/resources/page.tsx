@@ -12,25 +12,25 @@ const RESOURCES = [
     href: 'https://voters.eci.gov.in/',
     labelKey: 'resourcePortalLabel',
     descriptionKey: 'resourcePortalDesc',
-    icon: '🏛️',
+    icon: '�',
   },
   {
     href: 'https://eci.gov.in/',
     labelKey: 'resourceCommissionLabel',
     descriptionKey: 'resourceCommissionDesc',
-    icon: '📋',
+    icon: '🏛️',
   },
   {
     href: 'https://www.eci.gov.in/voters-services-portal/',
     labelKey: 'resourceRegisterLabel',
     descriptionKey: 'resourceRegisterDesc',
-    icon: '📝',
+    icon: '✍️',
   },
   {
     href: 'tel:1950',
     labelKey: 'resourceHelpLineLabel',
     descriptionKey: 'resourceHelpLineDesc',
-    icon: '📞',
+    icon: '☎️',
   },
 ];
 
